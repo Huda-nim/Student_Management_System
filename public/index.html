@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Management System</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <aside class="sidebar">
+    <div class="brand"><span class="brand-cap">🎓</span><span>SMS</span></div>
+    <div class="side-name">Student<br>Management<br>System</div>
+    <nav>
+      <a class="nav-item active" href="#dashboard"><span>⌂</span>Dashboard</a>
+      <a class="nav-item" href="#register"><span>＋</span>Add Student</a>
+      <a class="nav-item" href="#students"><span>♟</span>View Students</a>
+      <a class="nav-item" href="#about"><span>ⓘ</span>About</a>
+    </nav>
+    <div class="sidebar-footer">Learn • Register • Grow<br><span>♥</span></div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <div class="header-icon">🎓</div>
+      <div>
+        <h1>Student Management System</h1>
+        <p>Manage your students easily</p>
+      </div>
+      <div class="profile">●</div>
+    </header>
+
+    <div class="content" id="dashboard">
+      <section class="stats">
+        <article class="stat-card">
+          <div class="stat-icon blue">♟</div>
+          <div><span>Total Students</span><strong id="totalStudents">0</strong></div>
+        </article>
+        <article class="stat-card">
+          <div class="stat-icon green">✓</div>
+          <div><span>Active Students</span><strong id="activeStudents">0</strong></div>
+        </article>
+        <article class="stat-card">
+          <div class="stat-icon purple">▥</div>
+          <div><span>This Semester</span><strong id="semesterStudents">0</strong></div>
+        </article>
+      </section>
+
+      <section class="panel register-panel" id="register">
+        <div class="section-heading"><span class="heading-symbol">＋</span><h2 id="formTitle">Register Student</h2></div>
+        <form id="studentForm">
+          <input type="hidden" id="dbId">
+          <div class="form-fields">
+            <div class="field"><label for="name">Student Name</label><input id="name" type="text" placeholder="Enter student name" required></div>
+            <div class="field"><label for="studentId">Student ID</label><input id="studentId" type="text" placeholder="Enter student ID" required></div>
+            <div class="field"><label for="email">Email</label><input id="email" type="email" placeholder="student@example.com" required></div>
+          </div>
+          <div class="form-actions">
+            <button class="primary" id="submitBtn" type="submit">▣ &nbsp; Register Student</button>
+            <button class="secondary" id="cancelBtn" type="button" hidden>↶ &nbsp; Cancel Edit</button>
+          </div>
+          <div class="success-message" id="message" hidden><span>✓</span><div id="messageText"></div><button type="button" id="closeMessage">×</button></div>
+        </form>
+        <div class="graduation-art" aria-hidden="true">
+          <div class="sparkle">✦<br>✧</div>
+          <div class="books"><div class="book book-one"></div><div class="book book-two"></div><div class="book book-three"></div></div>
+          <div class="cap"><div class="cap-top"></div><div class="cap-base"></div><div class="tassel"></div></div>
+          <div class="leaf leaf-left">❧</div><div class="leaf leaf-right">❧</div>
+        </div>
+      </section>
+
+      <section class="panel students-panel" id="students">
+        <div class="students-heading">
+          <div class="section-heading"><span class="people-symbol">♟</span><h2>Student List</h2></div>
+          <div class="search-box"><span>⌕</span><input id="search" type="search" placeholder="Search students..."></div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>ID</th><th>Name</th><th>Student ID</th><th>Email</th><th class="actions-head">Actions</th></tr></thead>
+            <tbody id="studentTable"></tbody>
+          </table>
+        </div>
+        <p class="empty-state" id="emptyState" hidden>No students found. Register your first student above.</p>
+      </section>
+      <section class="about" id="about">Student Management System <span>•</span> Manage student records simply and securely.</section>
+    </div>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
